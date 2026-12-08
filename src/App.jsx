@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import './styles.css';
+import { useTheme } from './useTheme.js';
 import villa from './assets/villa.jpg';
 import mtn from './assets/mountain.jpg';
+import logoDark from './assets/logo.svg';
+import logoLight from './assets/logo-light.svg';
 const IMG={villa,mtn};
 
 const go=id=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
@@ -80,8 +83,8 @@ function Hero(){
       <div>☺<b>120+</b><span>Happy Families</span></div>
       <div>◎<b>15+</b><span>Cities Served</span></div>
     </div>
-    <div className="card cta"><div style={{display:'flex',justifyContent:'space-between'}}><img className="cthumb" src={IMG.mtn} alt=""/><span className="circ" style={{width:38,height:38,background:'#f4ede3',color:'#2b2420',border:0}}>↗</span></div><div><h4>Bring Harmony to Your Space</h4><p>Let’s create a place that feels like home.</p></div>
-      <button className="btn" style={{background:'#f4ede3',color:'#2b2420',alignSelf:'flex-start'}} onClick={()=>go('contact')}>Book a visit <Arrow/></button></div>
+    <div className="card cta"><div style={{display:'flex',justifyContent:'space-between'}}><img className="cthumb" src={IMG.mtn} alt=""/><span className="circ cta-arrow" aria-hidden="true">↗</span></div><div><h4>Bring Harmony to Your Space</h4><p>Let’s create a place that feels like home.</p></div>
+      <button className="btn" onClick={()=>go('contact')}>Book a visit <Arrow/></button></div>
   </div></>);
 }
 
@@ -101,7 +104,7 @@ function Directions(){
       {dirs.map((d,k)=>{const [x,y]=pt(d[3],150);const on=k===s;return(
         <g key={k} onClick={()=>setS(k)} style={{cursor:'pointer'}}>
           <circle cx={x} cy={y} r={on?26:20} fill={on?'var(--accent)':'var(--panel)'} stroke="var(--line)"/>
-          <text x={x} y={y+4} textAnchor="middle" fontSize="11" fill={on?'#fff':'var(--ink)'}>{d[0].split('-').map(w=>w[0]).join('')}</text>
+          <text x={x} y={y+4} textAnchor="middle" fontSize="11" fill={on?'var(--on-accent)':'var(--ink)'}>{d[0].split('-').map(w=>w[0]).join('')}</text>
         </g>);})}
       <text x="200" y="205" textAnchor="middle" fontFamily="Cormorant Garamond,serif" fontSize="15" fill="var(--ink)">Brahmasthan</text>
     </svg>
@@ -117,9 +120,9 @@ function Contact(){
   const [sent,setSent]=useState(false);const [f,setF]=useState({n:'',p:'',m:''});const mail='mailto:rbkvastuadvisor@gmail.com?subject='+encodeURIComponent('Vaastu consultation request')+'&body='+encodeURIComponent(f.m+'\n\nName: '+f.n+'\nContact: '+f.p);
   return(
   <section id="contact"><div className="contact">
-    <div><div className="eyebrow" style={{color:'#cdbfae'}}>Start a project</div>
+    <div><div className="eyebrow">Start a project</div>
       <h2>Let’s make your space feel right</h2>
-      <p style={{color:'#d6c9ba',lineHeight:1.7,fontSize:14,maxWidth:380}}>Share a few details and a floor plan, and Rajabhasha Kittur will arrange a consultation on-site or online.</p><div style={{marginTop:28,display:'grid',gap:10,fontSize:15}}><div className="serif" style={{fontSize:24}}>Rajabhasha Kittur <span style={{fontSize:13,color:'#cdbfae',fontFamily:'Inter'}}>· Vastu Advisor</span></div><a href="tel:+919902792053" style={{color:'#f4ede3',textDecoration:'none'}}>☎ &nbsp;+91 99027 92053</a><a href="mailto:rbkvastuadvisor@gmail.com" style={{color:'#f4ede3',textDecoration:'none'}}>✉ &nbsp;rbkvastuadvisor@gmail.com</a></div></div>
+      <p className="contact-copy">Share a few details and a floor plan, and Rajabhasha Kittur will arrange a consultation on-site or online.</p><div style={{marginTop:28,display:'grid',gap:10,fontSize:15}}><div className="serif" style={{fontSize:24}}>Rajabhasha Kittur <span className="contact-role" style={{fontSize:13,fontFamily:'Inter'}}>· Vastu Advisor</span></div><a className="contact-link" href="tel:+919902792053">☎ &nbsp;+91 99027 92053</a><a className="contact-link" href="mailto:rbkvastuadvisor@gmail.com">✉ &nbsp;rbkvastuadvisor@gmail.com</a></div></div>
     <div>{sent?<h2 style={{fontSize:32}}>Thank you. We’ll be in touch soon.</h2>:<>
       <input placeholder="Your name" value={f.n} onChange={e=>setF({...f,n:e.target.value})}/><input placeholder="Phone or email" value={f.p} onChange={e=>setF({...f,p:e.target.value})}/>
       <textarea rows="4" placeholder="Tell us about your home, office or plot" value={f.m} onChange={e=>setF({...f,m:e.target.value})}/>
@@ -127,14 +130,31 @@ function Contact(){
   </div></section>);
 }
 
+function ThemeToggle({isDark,onToggle}){
+  const label=isDark?'Switch to light mode':'Switch to dark mode';
+  return(
+    <button type="button" className="circ theme-toggle" onClick={onToggle} aria-label={label} aria-pressed={isDark} title={label}>
+      <svg className="t-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.5"/>
+        <path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.55 1.55M17.52 17.52l1.55 1.55M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.55-1.55M17.52 6.48l1.55-1.55"/>
+      </svg>
+      <svg className="t-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M20.2 14.2A8.2 8.2 0 0 1 9.8 3.8a8.4 8.4 0 1 0 10.4 10.4Z"/>
+      </svg>
+    </button>
+  );
+}
+
 function App(){
   const links=[['Home','home'],['Services','services'],['Directions','directions'],['Contact','contact']];
+  const {resolvedTheme,toggleTheme}=useTheme();
+  const isDark=resolvedTheme==='dark';
   return(
   <div className="stage"><img className="sbg" src={IMG.mtn} alt=""/><div className="panel"><div className="herowrap"><div className="hbg"><img className="m" src={IMG.mtn} alt="Mountains reflected in a still lake at sunrise"/><img className="v" src={IMG.villa} alt="Modern villa beside a pool at dusk"/><div className="wash"></div></div>
     <nav>
-      <div className="logo"><b>16V</b><span>Vastu<br/>Consultancy</span></div>
-      <div className="pill">{links.map((l,k)=><a key={l[0]} className={k===0?'on':''} onClick={()=>go(l[1])}>{l[0]}</a>)}</div>
-      <div style={{display:'flex',gap:12,alignItems:'center'}}><span className="circ">⌕</span><button className="btn" onClick={()=>go('contact')}>Book a Visit <span className="c"><Arrow/></span></button></div>
+      <a className="logo" href="#home" onClick={e=>{e.preventDefault();go('home');}}><img className="logo-img" src={isDark?logoLight:logoDark} alt="16V Vastu Consultancy"/></a>
+      <div className="pill">{links.map((l,k)=><a key={l[0]} href={'#'+l[1]} className={k===0?'on':''} onClick={e=>{e.preventDefault();go(l[1]);}}>{l[0]}</a>)}</div>
+      <div className="nav-actions"><span className="circ" aria-hidden="true">⌕</span><ThemeToggle isDark={isDark} onToggle={toggleTheme}/><button className="btn nav-cta" onClick={()=>go('contact')}>Book a Visit <span className="c"><Arrow/></span></button></div>
     </nav><Hero/></div><div className="rest">
     <section id="services">
       <div className="sh"><div><div className="eyebrow">What we do</div><h2>Services</h2></div><p className="lead">Practical Vaastu guidance, rooted in tradition and adapted to the way you live today.</p></div>

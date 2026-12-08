@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="560" height="560" role="img" aria-label="16V Vastu mark">
+  <style>
+    .accent-stroke { stroke: #a9703f; }
+    .accent-fill { fill: #a9703f; }
+    .frame-stroke { stroke: #2b2420; }
+    @media (prefers-color-scheme: dark) {
+      .accent-stroke { stroke: #d49a64; }
+      .accent-fill { fill: #d49a64; }
+      .frame-stroke { stroke: #f4ede3; }
+    }
+  </style>
+  <g transform="translate(8 14)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 46 L60 10 L108 46" class="accent-stroke" stroke-width="4.5"/>
+    <circle cx="60" cy="2.5" r="2.6" class="accent-fill" stroke="none"/>
+    <rect x="28" y="52" width="64" height="64" class="frame-stroke" stroke-width="3.5"/>
+    <path d="M49.3 52V116M70.7 52V116M28 73.3H92M28 94.7H92" class="frame-stroke" stroke-width="1.2" opacity=".45"/>
+    <rect x="49.3" y="73.3" width="21.4" height="21.4" class="accent-fill" stroke="none"/>
+  </g>
+</svg>
